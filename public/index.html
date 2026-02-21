@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 编排器控制面板</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🤖 AI 编排器控制面板</h1>
+      <div class="header-info">
+        <span id="connection-status" class="status-badge disconnected">未连接</span>
+        <span id="current-time"></span>
+      </div>
+    </header>
+
+    <main>
+      <section class="control-panel">
+        <h2>控制面板</h2>
+        <div class="button-group">
+          <button id="btn-start" class="btn btn-primary">▶ 启动</button>
+          <button id="btn-pause" class="btn btn-warning" disabled>⏸ 暂停</button>
+          <button id="btn-resume" class="btn btn-success" disabled>▶ 继续</button>
+          <button id="btn-stop" class="btn btn-danger" disabled>⏹ 停止</button>
+        </div>
+      </section>
+
+      <section class="stats-grid">
+        <div class="stat-card">
+          <h3>迭代次数</h3>
+          <div class="stat-value" id="stat-iteration">0 / 1000</div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progress-iteration" style="width: 0%"></div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <h3>运行状态</h3>
+          <div class="stat-value" id="stat-status">已停止</div>
+        </div>
+        <div class="stat-card">
+          <h3>运行时间</h3>
+          <div class="stat-value" id="stat-uptime">0秒</div>
+        </div>
+        <div class="stat-card">
+          <h3>任务队列</h3>
+          <div class="stat-value" id="stat-queue">0 待处理</div>
+        </div>
+      </section>
+
+      <section class="agents-section">
+        <h2>AI 代理状态</h2>
+        <div class="agents-grid" id="agents-grid">
+          <div class="agent-card" data-agent="claude">
+            <div class="agent-header">
+              <span class="agent-icon">🟣</span>
+              <span class="agent-name">Claude Code</span>
+            </div>
+            <div class="agent-stats">
+              <div class="agent-stat">
+                <span class="label">状态：</span>
+                <span class="value agent-status">已禁用</span>
+              </div>
+              <div class="agent-stat">
+                <span class="label">成功率：</span>
+                <span class="value agent-rate">N/A</span>
+              </div>
+              <div class="agent-stat">
+                <span class="label">执行次数：</span>
+                <span class="value agent-executions">0</span>
+              </div>
+            </div>
+          </div>
+          <div class="agent-card" data-agent="codex">
+            <div class="agent-header">
+              <span class="agent-icon">🟢</span>
+              <span class="agent-name">Codex</span>
+            </div>
+            <div class="agent-stats">
+              <div class="agent-stat">
+                <span class="label">状态：</span>
+                <span class="value agent-status">已禁用</span>
+              </div>
+              <div class="agent-stat">
+                <span class="label">成功率：</span>
+                <span class="value agent-rate">N/A</span>
+              </div>
+              <div class="agent-stat">
+                <span class="label">执行次数：</span>
+                <span class="value agent-executions">0</span>
+              </div>
+            </div>
+          </div>
+          <div class="agent-card" data-agent="opencode">
+            <div class="agent-header">
+              <span class="agent-icon">🔵</span>
+              <span class="agent-name">OpenCode</span>
+            </div>
+            <div class="agent-stats">
+              <div class="agent-stat">
+                <span class="label">状态：</span>
+                <span class="value agent-status">已禁用</span>
+              </div>
+              <div class="agent-stat">
+                <span class="label">成功率：</span>
+                <span class="value agent-rate">N/A</span>
+              </div>
+              <div class="agent-stat">
+                <span class="label">执行次数：</span>
+                <span class="value agent-executions">0</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="quality-section">
+        <h2>质量检查</h2>
+        <div class="quality-grid">
+          <div class="quality-item" id="quality-tests">
+            <span class="quality-icon">⏳</span>
+            <span class="quality-name">测试</span>
+            <span class="quality-status">等待中</span>
+          </div>
+          <div class="quality-item" id="quality-build">
+            <span class="quality-icon">⏳</span>
+            <span class="quality-name">构建</span>
+            <span class="quality-status">等待中</span>
+          </div>
+          <div class="quality-item" id="quality-lint">
+            <span class="quality-icon">⏳</span>
+            <span class="quality-name">代码检查</span>
+            <span class="quality-status">等待中</span>
+          </div>
+        </div>
+        <div class="quality-summary" id="quality-summary">
+          <span class="summary-text">暂无质量检查数据</span>
+        </div>
+      </section>
+
+      <section class="task-section">
+        <h2>添加手动任务</h2>
+        <div class="task-form">
+          <select id="task-agent">
+            <option value="claude">Claude Code</option>
+            <option value="codex">Codex</option>
+            <option value="opencode">OpenCode</option>
+          </select>
+          <select id="task-type">
+            <option value="manual">手动任务</option>
+            <option value="fix">修复问题</option>
+            <option value="improvement">代码优化</option>
+            <option value="test">添加测试</option>
+          </select>
+          <textarea id="task-prompt" placeholder="输入任务描述..." rows="3"></textarea>
+          <button id="btn-add-task" class="btn btn-primary">添加任务</button>
+        </div>
+      </section>
+
+      <section class="logs-section">
+        <h2>活动日志</h2>
+        <div class="logs-container" id="logs-container"></div>
+      </section>
+    </main>
+
+    <footer>
+      <p>AI 编排器 v1.0.0 | 自监督AI编程助手管理系统</p>
+    </footer>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

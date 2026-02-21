@@ -1,0 +1,54 @@
+orchestrator:
+  name: "AI Orchestrator"
+  version: "1.0.0"
+  maxIterations: 1000
+  checkInterval: 60000
+  productionBranch: "main"
+  targetEnvironment: "production"
+
+agents:
+  claude:
+    enabled: true
+    command: "claude"
+    args: ["--dangerously-skip-permissions"]
+    timeout: 300000
+    maxRetries: 3
+    priority: 1
+  codex:
+    enabled: true
+    command: "codex"
+    args: ["--full-auto"]
+    timeout: 300000
+    maxRetries: 3
+    priority: 2
+  opencode:
+    enabled: true
+    command: "opencode"
+    args: ["--auto"]
+    timeout: 300000
+    maxRetries: 3
+    priority: 3
+
+quality:
+  testCommand: "npm test"
+  buildCommand: "npm run build"
+  lintCommand: "npm run lint"
+  coverageThreshold: 80
+  requiredPasses: 2
+
+selfSupervision:
+  enabled: true
+  evaluationInterval: 300000
+  maxConcurrentTasks: 3
+  retryDelay: 60000
+  stopOnProduction: false
+
+logging:
+  level: "info"
+  file: "logs/orchestrator.log"
+  maxSize: "10m"
+  maxFiles: 5
+
+notifications:
+  enabled: false
+  webhook: ""
